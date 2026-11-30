@@ -23,14 +23,14 @@ window.RS_DATA = {
     name: 'AWM',
     full_name: 'AWM 超自然辅助',
     tagline: '下载 · 功能 · 社区，一站直达',
-    announcement: '公益期内置卡登录，卡密随意输入即可进入',
+    announcement: '参数上传优化：上传时可自行选择是否设为付费',
     author: 'AWM 开发组',
     footer_note: '愿你我惺惺相惜'
   },
 
   version: {
-    current: '0.2.1',
-    date: '2026-11-29',
+    current: '0.2.2',
+    date: '2026-11-30',
     size: '25.4 MB',
     platform: 'Windows 10 / 11 · x64'
   },
@@ -57,8 +57,8 @@ window.RS_DATA = {
 
   shop: {
     name: '购卡',
-    desc: '购卡通道筹备中，请进交流群了解',
-    url: ''
+    desc: '卡密在线购买，付款后自动发货',
+    url: 'https://jyy.xslnb.com/shop/WVIDXR9E'
   },
 
   community: {
@@ -67,11 +67,11 @@ window.RS_DATA = {
     qq_number: '1109329652'
   },
 
-  /* 姊妹服务：号牌行（稀有房号）。改这里即可换入口链接/文案 */
+  /* 姊妹服务：AWM 公益站（无人房 / 稀有号牌 / 莉莉背包）。改这里即可换入口链接/文案 */
   roomkeeper: {
-    name: '号牌行',
+    name: 'AWM 公益站',
     url: 'https://room.yexinghan.dpdns.org/',
-    tagline: '稀有房号 · 即时开刷'
+    tagline: '无人房 · 稀有房号 · 莉莉背包'
   },
 
   highlights: [
