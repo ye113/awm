@@ -1,0 +1,5 @@
+chore(site): 同步 v0.2.6 更新日志（棺椁解密）
+
+- src/data/changelog.json 顶部新增 v0.2.6（5 条）
+- assets/js/config.js: version 0.2.6 / date 2026-12-03
+- 重新生成站点页面与 sitemap
