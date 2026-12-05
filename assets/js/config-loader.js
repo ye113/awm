@@ -10,20 +10,14 @@
   var DEFAULTS = {
     site: {
       name: 'AWM',
-      full_name: 'AWM 超自然辅助',
-      tagline: '下载 · 功能 · 社区，一站直达',
+      full_name: 'AWM',
+      tagline: '软件下载 · 使用说明 · 售后支持',
       announcement: '',
       author: 'AWM 开发组',
       footer_note: '愿你我惺惺相惜'
     },
     version: { current: '0.0.5', date: '', size: '', platform: 'Windows 10 / 11 · x64' },
     downloads: [],
-    game: {
-      name: '超自然',
-      desc: '官方客户端下载入口',
-      official_url: 'https://www.chaoziran.com/',
-      download_url: 'https://www.chaoziran.com/'
-    },
     shop: { name: '购卡', desc: '', url: '#' },
     community: { qq_url: '#', qq_label: '加入交流群', qq_number: '' },
     roomkeeper: { name: 'AWM 公益站', url: '', tagline: '' },

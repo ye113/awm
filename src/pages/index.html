@@ -1,103 +1,42 @@
 ---
-title: AWM | 超自然辅助社区
-desc: AWM 超自然辅助 —— 下载、功能与社区一站直达。自研预测、静默辅助、绘制导航。
+title: AWM
+desc: AWM —— 软件下载、使用说明与售后支持。
 active: index.html
 ---
     <!-- ══ Hero ══ -->
     <section class="hero">
       <div class="hero__glow" aria-hidden="true"></div>
-      <div class="wrap hero__grid">
+      <div class="wrap hero__grid" style="grid-template-columns:1fr">
         <div class="hero__copy">
           <h1 class="hero__title">
             <span class="grad-text">AWM</span>
-            <span class="hero__title-cn">超自然辅助</span>
           </h1>
 
           <p class="hero__desc">
-            <span data-bind="site.full_name">AWM 超自然辅助</span> ·
-            <span data-bind="site.tagline">下载 · 功能 · 社区，一站直达</span>
+            <span data-bind="site.tagline">软件下载 · 使用说明 · 售后支持</span>
           </p>
 
           <div class="hero__cta">
-            <a class="btn btn--primary btn--lg" href="./download.html">下载 AWM</a>
-            <a class="btn btn--ghost btn--lg" href="./features.html">查看功能介绍</a>
-            <a class="btn btn--text" href="https://www.chaoziran.com/" data-bind-attr="href:game.official_url" target="_blank" rel="noopener noreferrer">下载游戏本体</a>
+            <a class="btn btn--primary btn--lg" href="./download.html">前往下载</a>
+            <a class="btn btn--ghost btn--lg" href="./faq.html">使用说明</a>
           </div>
 
           <div class="hero__meta">
-            <a class="ver-badge" href="./changelog.html" title="查看更新日志"><span class="dot"></span> 当前版本 <strong data-bind="version.current">0.0.5</strong></a>
+            <span class="ver-badge"><span class="dot"></span> 当前版本 <strong data-bind="version.current">0.2.7</strong></span>
             <span>更新于 <b data-bind="version.date">—</b></span>
-            <span><b data-bind="version.platform">Windows x64</b></span>
+            <span><b data-bind="version.platform">Windows 10 / 11 · x64</b></span>
           </div>
-        </div>
-
-        <figure class="hero__shot">
-          <a class="hero__shot-frame" href="./features.html#draw" aria-label="查看绘制功能实机截图">
-            <picture>
-              <source type="image/webp" srcset="./assets/img/features/draw-player.webp">
-              <img src="./assets/img/features/draw-player.png"
-                   alt="游戏内绘制效果：方框、骨骼、信息面板与对局列表"
-                   width="1348" height="844" fetchpriority="high">
-            </picture>
-          </a>
-          <figcaption><span class="hero__shot-tag">实机截图 · 绘制</span>方框、骨骼、信息面板与对局列表，直接在游戏内绘制</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ══ AWM 公益站 · 姊妹服务（首页主入口） ══ -->
-    <section class="section section--tight rk-sec" id="roomkeeper">
-      <div class="wrap">
-        <a class="rk-band" href="https://room.awmyes.cc.cd/" data-bind-attr="href:roomkeeper.url" target="_blank" rel="noopener noreferrer">
-          <span class="rk-band__glow" aria-hidden="true"></span>
-          <div class="rk-band__copy">
-            <span class="rk-status"><span class="rk-status__dot" aria-hidden="true"></span>运行中<span class="rk-status__sep" aria-hidden="true"></span>无人房 · 稀有房号 · 莉莉背包</span>
-            <h2 class="rk-band__title">
-              <span class="rk-band__name">AWM 公益站</span>
-              <span class="rk-band__sub">开无人房、挑稀有号、派莉莉陪打</span>
-            </h2>
-            <p class="rk-band__desc">想安静打一局就开一间空房；想要好号就去稀有号牌，账号池自动开刷、命中即占；想有人陪打就填房号派一个「莉莉」。</p>
-          </div>
-          <div class="rk-band__aside">
-            <div class="rk-code" aria-hidden="true">
-              <span class="rk-cell rk-cell--hit">8</span><span class="rk-cell rk-cell--hit">8</span><span class="rk-cell">2</span><span class="rk-cell rk-cell--hit">8</span><span class="rk-cell rk-cell--hit">8</span><span class="rk-cell">6</span><span class="rk-cell rk-cell--hit">8</span>
-            </div>
-            <span class="rk-code__cap">示例 · 稀有号牌，五个相同数字即命中</span>
-            <span class="rk-cta">进入 AWM 公益站<span class="rk-cta__arrow" aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- ══ 亮点 ══ -->
-    <section class="section section--tight" id="highlights">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">核心亮点</h2>
-            <p class="section-sub">自瞄、绘制、导航、美化 —— 一体化整合</p>
-          </div>
-          <a class="btn btn--text" href="./features.html">查看完整功能</a>
-        </div>
-
-        <div class="grid grid-3" data-list="highlights">
-          <template data-tpl>
-            <a class="card card--link" data-reveal data-item="url" data-item-attr="href">
-              <h3 class="card__title" data-item="title">亮点</h3>
-              <p class="card__desc" data-item="desc">说明</p>
-            </a>
-          </template>
         </div>
       </div>
     </section>
 
     <!-- ══ 下载 ══ -->
-    <section class="section" id="download">
+    <section class="section section--tight" id="download">
       <div class="wrap">
         <div class="section-head">
           <div>
             <h2 class="section-title">下载中心</h2>
-            <p class="section-sub">直链下载，解压即用</p>
+            <p class="section-sub">解压即用，版本以本页为准</p>
           </div>
           <a class="btn btn--text" href="./download.html">安装说明</a>
         </div>
@@ -108,7 +47,7 @@ active: index.html
               <div class="flex-between wrapx gap-4">
                 <div style="flex:1;min-width:240px">
                   <h3 class="card__title" style="margin:0" data-item="name">AWM 完整包</h3>
-                  <p class="card__desc mt-2" data-item="desc">启动器 + 注入器 + 配置，解压即用</p>
+                  <p class="card__desc mt-2" data-item="desc">主程序与配置文件，解压即用</p>
                 </div>
                 <div class="flex gap-3 wrapx" style="align-items:center">
                   <span class="badge badge--cyan" data-item="tag" data-item-if="tag">推荐</span>
@@ -122,67 +61,49 @@ active: index.html
             </div>
           </template>
         </div>
-
-        <!-- 游戏本体 -->
-        <div class="card card--accent mt-4" data-reveal>
-          <div class="flex-between wrapx gap-4">
-            <div style="flex:1;min-width:240px">
-              <h3 class="card__title" style="margin:0">游戏本体 · <span data-bind="game.name">超自然</span></h3>
-              <p class="card__desc mt-2" data-bind="game.desc">官方客户端下载入口</p>
-            </div>
-            <div class="flex gap-3 wrapx">
-              <a class="btn btn--primary" href="https://www.chaoziran.com/" data-bind-attr="href:game.official_url" target="_blank" rel="noopener noreferrer">官网下载</a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- ══ 数据统计（去卡片化，靠分隔线成列） ══ -->
-    <section class="section section--tight">
+    <!-- ══ 姊妹服务 ══ -->
+    <section class="section section--tight" id="roomkeeper">
       <div class="wrap">
-        <div class="stats-strip" data-reveal>
-          <div class="stat">
-            <div class="stat__num"><span data-count="26">0</span>+</div>
-            <div class="stat__label">绘制与功能项</div>
+        <a class="rk-band" href="https://room.awmyes.cc.cd/" data-bind-attr="href:roomkeeper.url" target="_blank" rel="noopener noreferrer">
+          <span class="rk-band__glow" aria-hidden="true"></span>
+          <div class="rk-band__copy">
+            <span class="rk-status"><span class="rk-status__dot" aria-hidden="true"></span>运行中<span class="rk-status__sep" aria-hidden="true"></span><span data-bind="roomkeeper.tagline">房号与账号服务</span></span>
+            <h2 class="rk-band__title">
+              <span class="rk-band__name" data-bind="roomkeeper.name">AWM 公益站</span>
+            </h2>
+            <p class="rk-band__desc">独立运营的姊妹站点，具体功能以该站点内说明为准。</p>
           </div>
-          <div class="stat">
-            <div class="stat__num"><span data-count="60">0</span>+</div>
-            <div class="stat__label">可调选项</div>
+          <div class="rk-band__aside">
+            <span class="rk-cta">进入 AWM 公益站<span class="rk-cta__arrow" aria-hidden="true">↗</span></span>
           </div>
-          <div class="stat">
-            <div class="stat__num"><span data-count="8">0</span></div>
-            <div class="stat__label">一级菜单</div>
-          </div>
-          <div class="stat">
-            <div class="stat__num"><span data-count="2">0</span></div>
-            <div class="stat__label">自瞄模式</div>
-          </div>
-        </div>
+        </a>
       </div>
     </section>
 
-    <!-- ══ 社区 ══ -->
-    <section class="section" id="community">
+    <!-- ══ 购卡与支持 ══ -->
+    <section class="section" id="support">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2 class="section-title">购卡与社区</h2>
-            <p class="section-sub">有问题进群问，比翻文档快</p>
+            <h2 class="section-title">购卡与支持</h2>
+            <p class="section-sub">购买与售后都在这里</p>
           </div>
         </div>
 
         <div class="grid grid-2">
-          <a class="card card--link" data-reveal href="https://jyy.xslnb.com/shop/WVIDXR9E" data-bind-attr="href:shop.url" target="_blank" rel="noopener noreferrer">
+          <a class="card card--link" data-reveal data-bind-attr="href:shop.url" target="_blank" rel="noopener noreferrer">
             <h3 class="card__title" data-bind="shop.name">购卡</h3>
-            <p class="card__desc" data-bind="shop.desc">卡密在线购买，付款后自动发货</p>
-            <div class="mt-3"><span class="badge badge--cyan">官方直售</span></div>
+            <p class="card__desc" data-bind="shop.desc">在线购买，付款后自动发货</p>
+            <div class="mt-3"><span class="badge badge--cyan">自动发货</span></div>
           </a>
 
           <a class="card card--link" data-reveal data-bind-attr="href:community.qq_url" target="_blank" rel="noopener noreferrer">
-            <h3 class="card__title">交流群</h3>
-            <p class="card__desc" data-bind="community.qq_label">点击链接加入群聊【二代九儿狙击】</p>
-            <div class="mt-3"><span class="badge badge--cyan">二代九儿狙击</span></div>
+            <h3 class="card__title">用户群</h3>
+            <p class="card__desc" data-bind="community.qq_label">点击加入用户群</p>
+            <div class="mt-3"><span class="badge badge--cyan">问题反馈</span></div>
           </a>
         </div>
       </div>

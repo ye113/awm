@@ -19,10 +19,10 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const PAGES_DIR = join(ROOT, 'src', 'pages');
 
 /* 正式域名：部署后改成自己的域名（用于 canonical / og:url / sitemap） */
-const SITE_URL = 'https://awm.yexinghan.dpdns.org';
+const SITE_URL = 'https://awmyes.cc.cd';
 
 /* 姊妹服务「AWM 公益站」入口（兜底链接；正式值也可在 config.js 的 RS_DATA.roomkeeper.url 覆盖） */
-const RK_URL = 'https://room.yexinghan.dpdns.org/';
+const RK_URL = 'https://room.awmyes.cc.cd/';
 
 /* 样式按顺序合并成一个 app.css，减少渲染阻塞请求 */
 const CSS_FILES = ['fonts.css', 'variables.css', 'base.css', 'animations.css', 'loader.css', 'components.css', 'style.css'];
@@ -30,10 +30,7 @@ const CSS_FILES = ['fonts.css', 'variables.css', 'base.css', 'animations.css', '
 /* ── 导航定义（顺序即显示顺序） ── */
 const NAV = [
   ['index.html', '首页'],
-  ['download.html', '下载'],
-  ['features.html', '功能'],
-  ['changelog.html', '更新日志'],
-  ['faq.html', '教程与答疑']
+  ['download.html', '下载'],  ['faq.html', '使用说明']
 ];
 
 /* ══════════════════════════════════════════════════════════════════
@@ -75,7 +72,7 @@ const LOADER = `
     <div class="boot-floor" aria-hidden="true"></div>
   </div>
   <div class="boot-wordmark" id="boot-wordmark" aria-hidden="true"></div>
-  <div class="boot-sub" aria-hidden="true">超自然辅助</div>
+  <div class="boot-sub" aria-hidden="true">AWM</div>
   <div class="boot-progress">
     <div class="boot-bar">
       <div class="boot-bar__fill" id="boot-bar-fill"></div>
@@ -105,7 +102,7 @@ function navBlock(active) {
       <a class="brand" href="./index.html">
         <img class="brand__mark" src="./assets/img/logo.svg" alt="" width="30" height="30">
         <span class="brand__name" data-bind="site.name">AWM</span>
-        <span class="brand__tag">超自然社区</span>
+        <span class="brand__tag">软件与服务</span>
       </a>
       <nav class="nav__links" aria-label="主导航">
         ${main}
@@ -153,8 +150,6 @@ const FOOTER = `
           <div class="footer__title">导航</div>
           <a class="footer__link" href="./index.html">首页</a>
           <a class="footer__link" href="./download.html">下载中心</a>
-          <a class="footer__link" href="./features.html">功能介绍</a>
-          <a class="footer__link" href="./changelog.html">更新日志</a>
         </div>
 
         <div>
@@ -223,7 +218,7 @@ function shell(meta, body, file) {
 <meta property="og:image" content="${ogImage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AWM 超自然辅助">
+<meta property="og:image:alt" content="AWM">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${meta.title}">
 <meta name="twitter:description" content="${meta.desc}">
@@ -274,7 +269,7 @@ ${FOOTER}
 </div>
 ${SCRIPTS}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AWM 超自然辅助","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"${version}","url":"${SITE_URL}/","downloadUrl":"${SITE_URL}/download.html"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AWM","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"${version}","url":"${SITE_URL}/","downloadUrl":"${SITE_URL}/download.html"}
 </script>
 </body>
 </html>
