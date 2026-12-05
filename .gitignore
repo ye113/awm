@@ -29,3 +29,7 @@ package-lock.json
 .wrangler/
 .dev.vars
 wrangler.jsonc
+
+# 凭据（勿提交）
+.secrets/
+*.env
