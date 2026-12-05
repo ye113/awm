@@ -41,7 +41,7 @@ window.RS_DATA = {
       id: 'awm-full',
       name: 'AWM 完整包',
       desc: '启动器 + 注入器 + 配置，解压即用',
-      url: 'https://wwbeq.lanzoub.com/b019w772sd',
+      url: 'https://wwbeq.lanzoup.com/b019wdpxwh',
       pwd: '123',
       tag: '推荐',
       primary: true
