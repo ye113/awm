@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://awm.yexinghan.dpdns.org/sitemap.xml
+Sitemap: https://awm.awmyes.cc.cd/sitemap.xml

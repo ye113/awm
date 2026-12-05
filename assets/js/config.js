@@ -70,7 +70,7 @@ window.RS_DATA = {
   /* 姊妹服务：AWM 公益站（无人房 / 稀有号牌 / 莉莉背包）。改这里即可换入口链接/文案 */
   roomkeeper: {
     name: 'AWM 公益站',
-    url: 'https://room.yexinghan.dpdns.org/',
+    url: 'https://room.awmyes.cc.cd/',
     tagline: '无人房 · 稀有房号 · 莉莉背包'
   },
 
