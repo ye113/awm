@@ -22,7 +22,7 @@ active: index.html
           </div>
 
           <div class="hero__meta">
-            <span class="ver-badge"><span class="dot"></span> 当前版本 <strong data-bind="version.current">0.2.7</strong></span>
+            <a class="ver-badge" href="./changelog.html" title="查看更新日志"><span class="dot"></span> 当前版本 <strong data-bind="version.current">0.2.7</strong></a>
             <span>更新于 <b data-bind="version.date">—</b></span>
             <span><b data-bind="version.platform">Windows 10 / 11 · x64</b></span>
           </div>
@@ -60,6 +60,18 @@ active: index.html
               </div>
             </div>
           </template>
+        </div>
+        <!-- 游戏本体 -->
+        <div class="card card--accent mt-4" data-reveal>
+          <div class="flex-between wrapx gap-4">
+            <div style="flex:1;min-width:240px">
+              <h3 class="card__title" style="margin:0">游戏本体</h3>
+              <p class="card__desc mt-2" data-bind="game.desc">官方客户端下载入口</p>
+            </div>
+            <div class="flex gap-3 wrapx">
+              <a class="btn btn--primary" href="https://www.chaoziran.com/" data-bind-attr="href:game.official_url" target="_blank" rel="noopener noreferrer">官网下载</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

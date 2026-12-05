@@ -47,6 +47,13 @@ window.RS_DATA = {
     }
   ],
 
+  game: {
+    name: '游戏本体',
+    desc: '官方客户端下载入口，请以官网版本为准',
+    official_url: 'https://www.chaoziran.com/',
+    download_url: 'https://www.chaoziran.com/'
+  },
+
   shop: {
     name: '购卡',
     desc: '在线购买，付款后自动发货',

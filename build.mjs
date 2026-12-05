@@ -30,7 +30,9 @@ const CSS_FILES = ['fonts.css', 'variables.css', 'base.css', 'animations.css', '
 /* ── 导航定义（顺序即显示顺序） ── */
 const NAV = [
   ['index.html', '首页'],
-  ['download.html', '下载'],  ['faq.html', '使用说明']
+  ['download.html', '下载'],
+  ['changelog.html', '更新日志'],
+  ['faq.html', '使用说明']
 ];
 
 /* ══════════════════════════════════════════════════════════════════
@@ -150,6 +152,7 @@ const FOOTER = `
           <div class="footer__title">导航</div>
           <a class="footer__link" href="./index.html">首页</a>
           <a class="footer__link" href="./download.html">下载中心</a>
+          <a class="footer__link" href="./changelog.html">更新日志</a>
         </div>
 
         <div>
