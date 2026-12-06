@@ -134,3 +134,29 @@ curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 正确做法：只看 `nslookup` 原始输出的 `Addresses:` 块（或 DoH JSON 的 `Answer` 数组），不要用正则从整段输出里抓 `Address:`。
 
 **代价与取舍**：`security_level` 关到 `essentially_off` 后，若将来遇到 CC/扫描，应改用 **WAF 自定义规则**（按路径或速率）防护，不要重新打开全局挑战——那会再次误伤正常用户。
+
+### 补充处置 2026-12-06：room / lily 从灰云改橙云
+
+**现象**：修好 `browser_check` 后，仍有客户打开 `room.awmyes.cc.cd` 报 Android WebView 的 `CONNECTION_RESET (-101)`。
+
+**判断**：`-101` 是 TCP 层被重置，不是 DNS、不是证书、也不是 browser_check。room/lily 当时是**灰云直连源站**（`38.22.92.216` / `38.22.94.145`），部分客户网络到这两个海外 IP 的 443 会被中途 RST。
+
+**处置**：把两条 A 记录改成 `proxied: true`（橙云），客户端改连 Cloudflare 边缘，与官网走同一条链路。
+
+```bash
+# 只改 proxied，不动 content
+PATCH /zones/{zone}/dns_records/{record_id}  {"proxied": true}
+```
+
+生效验证（**本机运营商缓存会滞后，必须以权威/公网直查为准**）：
+
+```bash
+dig +short A room.awmyes.cc.cd @alan.ns.cloudflare.com   # 应返回 104.x / 172.67.x
+curl -sI https://room.awmyes.cc.cd/ | grep -i cf-ray      # 有 cf-ray 才算走 CF
+```
+
+**橙云后的三个注意点**：
+
+1. **回源**：CF SSL 模式 `full`，源站 Caddy 证书必须有效（room 到 2027-03、lily 到 2027-03），失效会 521/526。
+2. **证书续期**：Caddy / certbot 的 80 端口挑战要能穿过 CF。zone 开了 `always_use_https` 时 CF 会把 80 重定向到 443，LE 的 http-01 允许跨协议重定向，但源站 443 必须也能返回挑战内容——**续期前先 `certbot renew --dry-run` 演练一次**。
+3. **真实 IP**：源站 Caddy 拿到的客户端 IP 变成 CF 的，需依赖 `CF-Connecting-IP` 头（.145 的 `:8080` 站点已经在用）。
