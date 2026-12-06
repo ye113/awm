@@ -99,3 +99,38 @@ curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 1. 面板新建 token，权限至少：`Zone:DNS:Edit`、`Zone:Cache Purge`、`Zone:Workers Routes:Edit`、`Account:Cloudflare Tunnel:Edit`
 2. 更新 `.secrets/cloudflare.env` 的 `CLOUDFLARE_API_TOKEN`
 3. 旧 token 在面板 Revoke
+
+## 7. 故障复盘 2026-12-06：客户大面积「打不开」
+
+**现象**：站长本机正常，多名客户反馈打不开官网；同期自查 DNS / 证书 / 边缘节点均正常。
+
+**真因**（Cloudflare zone 设置，与域名和 DNS 无关）：
+
+| 设置 | 原值 | 改后 | 影响 |
+|---|---|---|---|
+| `browser_check` | `on` | `off` | 浏览器完整性检查对微信内置浏览器、老旧 UA 会弹验证页并卡死 → 俗称「白屏 / 一直转圈」 |
+| `security_level` | `medium` | `essentially_off` | 中等级别会对可疑请求弹 challenge，国内代理 IP 容易命中 |
+| `always_use_https` | `off` | `on` | 避免 `http://` 明文被运营商插入跳转 |
+
+改完即恢复。
+
+**排查路径（可复用）**：
+
+1. 先分流：客户访问 `https://<域名>/cdn-cgi/trace`
+   - 出文本（`ip=… colo=…`）→ 链路正常，问题在浏览器/安全策略侧
+   - 白屏/超时 → 到 CF 的线路问题
+   - 403 / 1020 / `Checking your browser` → 安全策略（本次即此）
+   - DNS 报错 → 解析层
+2. 对比灰云直连的姊妹站（`room.` / `lily.`），区分「CF 橙云链路」与「域名/解析」问题。
+3. 查 zone 设置：`GET /zones/{id}/settings`，重点看 `browser_check` / `security_level`。
+4. 让客户改用**系统浏览器**再试一次，排除微信/QQ 内置浏览器的域名黑名单。
+
+**一个必须记住的误判**：
+
+用 `Resolve-DnsName -Type A` 或解析 `nslookup` 输出统计 A 记录时，会把应答里的 **NS glue（附加区）** 一起算进去，看起来像"多出 6 个陌生 IP"，很容易误判成 DNS 污染。
+
+`awmyes.cc.cd` 查出来 8 个地址，其中 6 个 PTR 反查是 `alan.ns.cloudflare.com` —— 那是 CF 的权威 NS，不是污染。
+
+正确做法：只看 `nslookup` 原始输出的 `Addresses:` 块（或 DoH JSON 的 `Answer` 数组），不要用正则从整段输出里抓 `Address:`。
+
+**代价与取舍**：`security_level` 关到 `essentially_off` 后，若将来遇到 CC/扫描，应改用 **WAF 自定义规则**（按路径或速率）防护，不要重新打开全局挑战——那会再次误伤正常用户。
