@@ -135,28 +135,40 @@ curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
 
 **代价与取舍**：`security_level` 关到 `essentially_off` 后，若将来遇到 CC/扫描，应改用 **WAF 自定义规则**（按路径或速率）防护，不要重新打开全局挑战——那会再次误伤正常用户。
 
-### 补充处置 2026-12-06：room / lily 从灰云改橙云
+### 补充处置 2026-12-06：room / lily 曾试橙云，已回滚灰云
 
-**现象**：修好 `browser_check` 后，仍有客户打开 `room.awmyes.cc.cd` 报 Android WebView 的 `CONNECTION_RESET (-101)`。
+**现象**：修好 `browser_check` 后，有客户打开 `room.awmyes.cc.cd` 报 Android WebView 的 `CONNECTION_RESET (-101)`。
 
-**判断**：`-101` 是 TCP 层被重置，不是 DNS、不是证书、也不是 browser_check。room/lily 当时是**灰云直连源站**（`38.22.92.216` / `38.22.94.145`），部分客户网络到这两个海外 IP 的 443 会被中途 RST。
+**一度改橙云**：把 room/lily 的 A 记录 `proxied` 改 true，让客户端走 CF 边缘，绕开「直连源站被 RST」。海外侧正常（`cf-ray` 有值、200）。
 
-**处置**：把两条 A 记录改成 `proxied: true`（橙云），客户端改连 Cloudflare 边缘，与官网走同一条链路。
+**实测后回滚**：国内 10 次逐一对比——两条路都通，但橙云明显更慢：
+
+| 路径 | 成功率 | 平均耗时 |
+|---|---|---|
+| room 直连源站（灰云） | 10/10 | **0.28s** |
+| room 经 CF（橙云） | 10/10 | 2.01s |
+| lily 直连源站（灰云） | 10/10 | 0.23s |
+| lily 经 CF（橙云） | 10/10 | 1.94s |
+
+橙云慢约 7 倍，且中途还出现过 20s 超时。**结论：保持灰云直连**（这也是 HANDOFF 里"灰云/DNS only，保持直连不减速"的原设计）。
 
 ```bash
-# 只改 proxied，不动 content
-PATCH /zones/{zone}/dns_records/{record_id}  {"proxied": true}
+# 回滚
+PATCH /zones/{zone}/dns_records/{id}  {"proxied": false}
+# 验证：权威直查应回到源站 IP；响应头不应再有 cf-ray
+dig +short A room.awmyes.cc.cd @alan.ns.cloudflare.com
+curl -sI https://room.awmyes.cc.cd/ | grep -c cf-ray   # 0
 ```
 
-生效验证（**本机运营商缓存会滞后，必须以权威/公网直查为准**）：
+**客户侧 -101 的处理**：
+
+1. 先换网络（WiFi ↔ 移动数据）重试，多为运营商对该海外 IP 的临时 RST；
+2. 还不行就让客户开 `https://room.awmyes.cc.cd/cdn-cgi/trace` 看是否根本到不了（/cdn-cgi 路径由 CF 提供，灰云下不存在 → 报错即说明是直连问题）；
+3. 长期方案是给源站换国内/香港可达线路，而不是在灰云与橙云之间反复切。
+
+**如果将来确需橙云**：注意 CF SSL `full` 要源站证书有效（2027-03 到期），且 80 端口续期要能穿过 CF（`always_use_https` 会把 80 重定向到 443，续期前务必 `certbot renew --dry-run` 演练）。
 
 ```bash
-dig +short A room.awmyes.cc.cd @alan.ns.cloudflare.com   # 应返回 104.x / 172.67.x
-curl -sI https://room.awmyes.cc.cd/ | grep -i cf-ray      # 有 cf-ray 才算走 CF
+# 切橙云（如需）
+PATCH /zones/{zone}/dns_records/{id}  {"proxied": true}
 ```
-
-**橙云后的三个注意点**：
-
-1. **回源**：CF SSL 模式 `full`，源站 Caddy 证书必须有效（room 到 2027-03、lily 到 2027-03），失效会 521/526。
-2. **证书续期**：Caddy / certbot 的 80 端口挑战要能穿过 CF。zone 开了 `always_use_https` 时 CF 会把 80 重定向到 443，LE 的 http-01 允许跨协议重定向，但源站 443 必须也能返回挑战内容——**续期前先 `certbot renew --dry-run` 演练一次**。
-3. **真实 IP**：源站 Caddy 拿到的客户端 IP 变成 CF 的，需依赖 `CF-Connecting-IP` 头（.145 的 `:8080` 站点已经在用）。
