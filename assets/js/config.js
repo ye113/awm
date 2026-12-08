@@ -22,15 +22,15 @@ window.RS_DATA = {
     name: 'AWM',
     full_name: 'AWM',
     tagline: '软件下载 · 使用说明 · 售后支持',
-    announcement: 'v0.2.9 已发布（新增自动钓鱼），请前往下载中心获取最新版本。',
+    announcement: 'v0.2.10 已发布（参数上限解锁 + 保存修复），请前往下载中心获取最新版本。',
     author: 'AWM 团队',
     footer_note: '愿你我惺惺相惜'
   },
 
   version: {
-    current: '0.2.9',
-    date: '2026-12-08',
-    size: '27.4 MB',
+    current: '0.2.10',
+    date: '2026-12-09',
+    size: '27.0 MB',
     platform: 'Windows 10 / 11 · x64'
   },
 
