@@ -19,10 +19,10 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const PAGES_DIR = join(ROOT, 'src', 'pages');
 
 /* 正式域名：部署后改成自己的域名（用于 canonical / og:url / sitemap） */
-const SITE_URL = 'https://awmyes.cc.cd';
+const SITE_URL = 'https://5151518.xyz';
 
 /* 姊妹服务「AWM 公益站」入口（兜底链接；正式值也可在 config.js 的 RS_DATA.roomkeeper.url 覆盖） */
-const RK_URL = 'https://room.awmyes.cc.cd/';
+const RK_URL = 'https://room.5151518.xyz/';
 
 /* 样式按顺序合并成一个 app.css，减少渲染阻塞请求 */
 const CSS_FILES = ['fonts.css', 'variables.css', 'base.css', 'animations.css', 'loader.css', 'components.css', 'style.css'];

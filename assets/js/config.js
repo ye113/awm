@@ -75,7 +75,7 @@ window.RS_DATA = {
   /* 姊妹服务：AWM 公益站。改这里即可换入口链接/文案 */
   roomkeeper: {
     name: 'AWM 公益站',
-    url: 'https://room.awmyes.cc.cd/',
+    url: 'https://room.5151518.xyz/',
     tagline: '房号与账号服务'
   },
 

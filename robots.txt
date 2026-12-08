@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://awm.awmyes.cc.cd/sitemap.xml
+Sitemap: https://5151518.xyz/sitemap.xml
