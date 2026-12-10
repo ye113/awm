@@ -22,7 +22,7 @@ window.RS_DATA = {
     name: 'AWM',
     full_name: 'AWM',
     tagline: '软件下载 · 使用说明 · 售后支持',
-    announcement: 'v0.2.10 已发布（参数上限解锁 + 保存修复），请前往下载中心获取最新版本。',
+    announcement: 'v0.3.4 已发布（白鼬回收物识别 + 广告拦截），请前往下载中心获取最新版本。',
     author: 'AWM 团队',
     footer_note: '愿你我惺惺相惜'
   },
@@ -30,7 +30,7 @@ window.RS_DATA = {
   version: {
     current: '0.3.4',
     date: '2026-12-10',
-    size: '22.7 MB',
+    size: '22.6 MB',
     platform: 'Windows 10 / 11 · x64'
   },
 
