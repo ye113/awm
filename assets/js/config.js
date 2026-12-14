@@ -28,8 +28,8 @@ window.RS_DATA = {
   },
 
   version: {
-    current: '0.3.7',
-    date: '2026-12-11',
+    current: '0.3.8',
+    date: '2026-12-14',
     size: '22.2 MB',
     platform: 'Windows 10 / 11 · x64'
   },
