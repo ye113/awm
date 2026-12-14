@@ -22,7 +22,7 @@ window.RS_DATA = {
     name: 'AWM',
     full_name: 'AWM',
     tagline: '软件下载 · 使用说明 · 售后支持',
-    announcement: 'v0.3.4 已发布（白鼬回收物识别 + 广告拦截），请前往下载中心获取最新版本。',
+    announcement: 'v0.3.8 已发布（绷不住乐队 · 笛子自动演奏），请前往下载中心获取最新版本。',
     author: 'AWM 团队',
     footer_note: '愿你我惺惺相惜'
   },
